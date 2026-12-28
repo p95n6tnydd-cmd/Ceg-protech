@@ -14,5 +14,36 @@ function clients(){$('main').innerHTML=`<section><h2>${t('clients')}</h2><label>
 function stock(){$('main').innerHTML=`<section><h2>${t('stock')}</h2><label>${t('name')}</label><input id="sn"><label>${t('price')}</label><input id="sp" type="number" min="0"><label>${t('cost')}</label><input id="sc" type="number" min="0"><div class="actions">${btn(t('savestock'),'addStock()')}</div></section><section>${db.stock.map((s,i)=>`<div class="item"><div><b>${esc(s.name)}</b><br>${money(s.price)} · ${t('cost')}: ${money(s.cost)}</div>${btn(t('del'),`delStock(${i})`,'danger')}</div>`).join('')||t('empty')}</section>`}function addStock(){if(!$('sn').value.trim())return;db.stock.push({name:$('sn').value,price:num($('sp').value),cost:num($('sc').value)});persist();stock()}function delStock(i){if(confirm(t('confirm'))){db.stock.splice(i,1);persist();stock()}}
 let logoTemp='';function settings(){let s=db.settings;logoTemp=s.logo;$('main').innerHTML=`<section><h2>${t('settings')}</h2><label>${t('company')}</label><input id="bn" value="${esc(s.name)}"><label>${t('phone')}</label><input id="bp" value="${esc(s.phone)}"><label>${t('address')}</label><input id="ba" value="${esc(s.address)}"><label>${t('logo')}</label><input type="file" accept="image/*" onchange="loadLogo(this)"><div class="actions">${btn(t('settingsSave'),'saveSettings()')}</div></section><section><div class="notice">${lang==='ar'?'البيانات محفوظة في المتصفح على هذا الجهاز. صدّر نسخة احتياطية بانتظام.':'Données stockées dans ce navigateur sur cet appareil. Exportez régulièrement une sauvegarde.'}</div><div class="actions">${btn(t('backup'),'backup()','secondary')}</div><label>${t('restore')}</label><input type="file" accept=".json,application/json" onchange="restore(this)"></section>`}function loadLogo(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),k=Math.min(1,400/im.width,400/im.height);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);logoTemp=c.toDataURL('image/png')};im.src=r.result};r.readAsDataURL(f)}function saveSettings(){db.settings={name:$('bn').value,phone:$('bp').value,address:$('ba').value,logo:logoTemp};persist();alert(t('saved'))}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='CEG-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function restore(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.docs)||!Array.isArray(x.clients)||!Array.isArray(x.stock)||!x.settings)throw Error();if(confirm(lang==='ar'?'استبدال البيانات الحالية؟':'Remplacer les données actuelles ?')){db=x;persist();go('home')}}catch(e){alert('Fichier invalide')}};r.readAsText(f)}
 function printDoc(id){let d=db.docs.find(x=>x.id===id);if(!d)return;let s=db.settings;$('paper').innerHTML=`${s.logo?`<img src="${esc(s.logo)}" style="max-width:100px;max-height:90px">`:''}<h1>${esc(s.name)}</h1><p>${esc(s.phone)} · ${esc(s.address)}</p><hr><h2>${d.type==='devis'?'DEVIS':'FACTURE'} ${esc(d.number)}</h2><p>Date : ${esc(d.date)}<br>Client : ${esc(d.client)}<br>Tél : ${esc(d.phone)}<br>Adresse : ${esc(d.address)}</p><table><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire</th><th>Montant</th></tr>${d.lines.map(l=>`<tr><td>${esc(l.desc)}</td><td>${esc(l.qty)}</td><td>${money(l.price)}</td><td>${money(num(l.qty)*num(l.price))}</td></tr>`).join('')}<tr><td>Main-d’œuvre</td><td>1</td><td>${money(d.labor)}</td><td>${money(d.labor)}</td></tr></table><h2>Total : ${money(sum(d))}</h2><p>Avance : ${money(d.paid)}<br>Reste : ${money(sum(d)-num(d.paid))}</p><p>${esc(d.notes)}</p><p>Signature / Cachet :</p>`;window.print()}
-render();
+render();function renderMonthlyRevenue() {
+  const docs = (typeof db !== 'undefined' && Array.isArray(db.docs)) ? db.docs : [];
+  const months = {};
+  for (const d of docs) {
+    if (!d) continue;
+    const isFacture = d.type === 'facture' || d.kind === 'invoice' || String(d.num || d.number || '').startsWith('FAC');
+    if (!isFacture) continue;
+    const m = /^\d{4}-\d{2}/.test(String(d.date || '')) ? String(d.date).slice(0, 7) : 'غير محدد';
+    const total = typeof sum === 'function' ? Number(sum(d) || 0) : Number(d.total || 0);
+    const avance = Number(d.avance || 0);
+    if (!months[m]) months[m] = { count: 0, total: 0, avance: 0, reste: 0 };
+    months[m].count++;
+    months[m].total += total;
+    months[m].avance += avance;
+    months[m].reste += Math.max(total - avance, 0);
+  }
+  let box = document.getElementById('monthly-box');
+  if (!box && document.querySelector('main')) {
+    box = document.createElement('section');
+    box.id = 'monthly-box';
+    box.style.cssText = 'margin:16px 0;padding:14px;border-radius:12px;background:#fff;border:1px solid #e5e7eb';
+    document.querySelector('main').appendChild(box);
+  }
+  if (!box) return;
+  const keys = Object.keys(months).sort((a, b) => b.localeCompare(a));
+  box.innerHTML = '<h3 style="margin:0 0 8px">المداخيل الشهرية</h3>' + (keys.length
+    ? keys.map(k => `<div style="padding:6px 0;border-bottom:1px solid #f1f5f9"><b>${k}</b> (${months[k].count}) — Total: <b>${months[k].total.toLocaleString('fr-DZ')} DA</b> | Avance: <b>${months[k].avance.toLocaleString('fr-DZ')} DA</b> | Reste: <b>${months[k].reste.toLocaleString('fr-DZ')} DA</b></div>`).join('')
+    : '<div style="color:#6b7280">لا توجد فواتير بعد</div>');
+}
+const _origRender = typeof render === 'function' ? render : null;
+render = function () { if (_origRender) _origRender(); renderMonthlyRevenue(); };
+renderMonthlyRevenue();
 </script><script>if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></html>
