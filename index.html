@@ -1,52 +1,52 @@
 <!doctype html>
-<html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#070d18"><title>CEG ELEC · ProTech Cam</title>
+<html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1a2e"><title>CEG ELEC · ProTech Cam</title>
 <style>
 :root{
-  --bg:#060b14;
-  --surface:#0e1726;
-  --surface-2:#132033;
-  --border:#1e334f;
-  --text:#e6eef8;
-  --muted:#8fa6c2;
-  --accent:#00b4ff;
-  --accent-grad:linear-gradient(135deg,#00b4ff 0%,#0066cc 100%);
-  --silver:#dce5f0;
-  --good:#10d68a;
-  --bad:#ff5a5f;
-  --warn-bg:#2a200d;
-  --warn-text:#ffd166;
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface-2:#eef4fa;
+  --border:#d6e2ef;
+  --text:#0d1c2e;
+  --muted:#5a708a;
+  --accent:#0088e8;
+  --accent-grad:linear-gradient(135deg,#00a4ff 0%,#0066cc 100%);
+  --navy:#0b1a2e;
+  --good:#087443;
+  --bad:#b42318;
+  --warn-bg:#fff6df;
+  --warn-text:#7a5200;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top right,#0d223f 0%,#060b14 55%);background-attachment:fixed;color:var(--text);font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
-header{background:linear-gradient(90deg,#050a12 0%,#0b1a2e 100%);color:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--accent)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{background:linear-gradient(90deg,#060d18 0%,#0e233d 100%);color:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #00a4ff}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid var(--accent);background:#050a12;flex:none}
-h1{font-size:22px;margin:0;background:linear-gradient(90deg,#ffffff 0%,#00b4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.4px}
-h2{font-size:19px;margin:0 0 14px;color:var(--silver)}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid #00a4ff;background:#060d18;flex:none}
+h1{font-size:22px;margin:0;color:#ffffff;letter-spacing:.3px}
+h2{font-size:19px;margin:0 0 14px;color:var(--navy)}
 small,.muted{color:var(--muted);font-size:13px}
-header small{color:#7ccfff}
+header small{color:#7cd2ff}
 main{max-width:850px;margin:auto;padding:14px}
-section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(11,26,46,.06)}
 button,input,select,textarea{font:inherit}
-button{border:0;border-radius:10px;background:var(--accent-grad);color:white;padding:11px 14px;min-height:44px;cursor:pointer;font-weight:600;box-shadow:0 3px 12px rgba(0,180,255,.25)}
-button.secondary{background:var(--surface-2);color:var(--silver);border:1px solid var(--border);box-shadow:none}
-button.danger{background:#2f1318;color:#ff8a8f;border:1px solid #5a222b;box-shadow:none}
-button#lang{background:var(--surface-2);color:var(--accent);border:1px solid var(--accent);box-shadow:none;padding:8px 14px;flex:none}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#08101c;color:var(--text);min-width:0}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,180,255,.2)}
-label{display:block;font-size:14px;margin:10px 0 4px;color:#b8cbe0}
+button{border:0;border-radius:10px;background:var(--accent-grad);color:white;padding:11px 14px;min-height:44px;cursor:pointer;font-weight:600;box-shadow:0 2px 8px rgba(0,136,232,.2)}
+button.secondary{background:var(--surface-2);color:var(--navy);border:1px solid var(--border);box-shadow:none}
+button.danger{background:#fdecec;color:#a52222;border:1px solid #f3c4c4;box-shadow:none}
+button#lang{background:rgba(255,255,255,.1);color:#ffffff;border:1px solid rgba(124,210,255,.55);box-shadow:none;padding:8px 14px;flex:none}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#ffffff;color:var(--text);min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,164,255,.16)}
+label{display:block;font-size:14px;margin:10px 0 4px;color:#334861}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .actions button{flex:1}
-.stat{font-size:21px;font-weight:700;margin-top:5px;overflow-wrap:anywhere;color:#ffffff}
+.stat{font-size:21px;font-weight:700;margin-top:5px;overflow-wrap:anywhere;color:var(--navy)}
 .line,.item{border-top:1px solid var(--border);padding:12px 0}
 .item{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.nav{display:flex;gap:6px;overflow:auto;padding:10px 12px;background:#08111e;border-bottom:1px solid var(--border)}
-.nav button{white-space:nowrap;font-size:14px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);box-shadow:none}
-.nav button.active{background:var(--accent-grad);color:white;border-color:var(--accent)}
+.nav{display:flex;gap:6px;overflow:auto;padding:10px 12px;background:#ffffff;border-bottom:1px solid var(--border)}
+.nav button{white-space:nowrap;font-size:14px;background:var(--surface-2);color:#2c435d;border:1px solid var(--border);box-shadow:none}
+.nav button.active{background:var(--accent-grad);color:white;border-color:#0088e8}
 .good{color:var(--good)}
 .bad{color:var(--bad)}
-.notice{background:var(--warn-bg);color:var(--warn-text);border:1px solid #594414;padding:12px;border-radius:9px;font-size:13px}
+.notice{background:var(--warn-bg);color:var(--warn-text);border:1px solid #f2dc9b;padding:12px;border-radius:9px;font-size:13px}
 #paper{display:none}
 .item button{font-size:14px}
 hr{border:0;border-top:1px solid var(--border)}
@@ -55,10 +55,10 @@ textarea{resize:vertical}
   header,main,.nav{display:none!important}
   #paper{display:block!important;padding:8mm;color:#0b1524;background:white}
   #paper .p-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-  #paper .p-logo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #0b1a2e;background:#060b14;flex:none}
-  #paper h1{background:none;-webkit-text-fill-color:#071324;color:#071324;margin:0}
+  #paper .p-logo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #0b1a2e;background:#060d18;flex:none}
+  #paper h1{color:#071324;margin:0}
   #paper h2{color:#0066cc}
-  #paper hr{border-top:2px solid #00a8f0}
+  #paper hr{border-top:2px solid #00a4ff}
   #paper table{width:100%;border-collapse:collapse;margin:12px 0}
   #paper th{background:#0b1a2e;color:white;border:1px solid #0b1a2e;padding:8px;text-align:start}
   #paper td{border:1px solid #cbd5e1;padding:7px;text-align:start;color:#0b1524}
@@ -68,26 +68,26 @@ textarea{resize:vertical}
 </style></head><body><header><div class="brand"><img id="hdrLogo" alt="Logo" style="display:none"><div><h1>CEG ELEC</h1><small>ProTech Cam · Gestion</small></div></div><button id="lang">العربية</button></header><nav class="nav" id="nav"></nav><main id="main"></main><div id="paper"></div>
 <script>
 'use strict';
-const W={fr:{home:'Accueil',docs:'Devis / Factures',clients:'Clients',stock:'Catalogue',expenses:'Dépenses',settings:'Paramètres',new:'Nouveau',devis:'Devis',facture:'Facture',client:'Client',phone:'Téléphone',address:'Adresse',date:'Date',desc:'Désignation',qty:'Quantité',price:'Prix de vente unitaire',cost:'Coût unitaire',add:'Ajouter',labor:'Main-d’œuvre facturée',paid:'Montant encaissé',total:'Chiffre d’affaires',remain:'Reste à encaisser',profit:'Marge brute',net:'Bénéfice net estimé',save:'Enregistrer',print:'Imprimer / PDF',cancel:'Annuler',edit:'Modifier',del:'Supprimer',convert:'Convertir en facture',empty:'Aucun élément',name:'Nom',company:'Entreprise',backup:'Exporter sauvegarde',restore:'Importer sauvegarde',history:'Historique',count:'Documents',logo:'Logo',choose:'Choisir',notes:'Notes',monthly:'Bilan mensuel',month:'Mois',material:'Coût du matériel vendu',expense:'Dépenses du mois',label:'Motif',amount:'Montant',addExpense:'Ajouter une dépense',cash:'Total encaissé',confirm:'Confirmer la suppression ?',replace:'Remplacer toutes les données actuelles ?',saved:'Enregistré',invalid:'Vérifiez les champs obligatoires.',storage:'Données locales au navigateur. Exportez régulièrement une sauvegarde.',no:'Aucune facture',invoice:'Factures',sign:'Signature / Cachet',laborCost:'Autres coûts directs (DA)',profitCash:'Résultat sur encaissements',editDoc:'Document',expenseHelp:'Ajoutez ici les frais non inclus dans le coût des articles : transport, carburant, outils, etc. Ne comptez pas deux fois les mêmes coûts.'},ar:{home:'الرئيسية',docs:'الدوفي والفواتير',clients:'الزبائن',stock:'الكتالوج',expenses:'المصاريف',settings:'الإعدادات',new:'جديد',devis:'دوفي',facture:'فاتورة',client:'الزبون',phone:'الهاتف',address:'العنوان',date:'التاريخ',desc:'التسمية',qty:'الكمية',price:'سعر البيع للوحدة',cost:'تكلفة الوحدة',add:'إضافة',labor:'اليد العاملة المفوترة',paid:'المبلغ المقبوض',total:'رقم الأعمال',remain:'المتبقي للتحصيل',profit:'الربح الإجمالي',net:'الربح الصافي التقديري',save:'حفظ',print:'طباعة / PDF',cancel:'إلغاء',edit:'تعديل',del:'حذف',convert:'تحويل إلى فاتورة',empty:'لا توجد عناصر',name:'الاسم',company:'المؤسسة',backup:'تصدير نسخة احتياطية',restore:'استرجاع نسخة',history:'الأرشيف',count:'الوثائق',logo:'اللوغو',choose:'اختر',notes:'ملاحظات',monthly:'الحصيلة الشهرية',month:'الشهر',material:'تكلفة المعدات المباعة',expense:'مصاريف الشهر',label:'سبب المصروف',amount:'المبلغ',addExpense:'إضافة مصروف',cash:'إجمالي المقبوض',confirm:'تأكيد الحذف؟',replace:'استبدال جميع البيانات الحالية؟',saved:'تم الحفظ',invalid:'تحقق من الحقول المطلوبة.',storage:'البيانات محفوظة في المتصفح. صدّر نسخة احتياطية بانتظام.',no:'لا توجد فواتير',invoice:'الفواتير',sign:'الإمضاء / الختم',laborCost:'تكاليف مباشرة أخرى (دج)',profitCash:'النتيجة حسب المقبوضات',editDoc:'الوثيقة',expenseHelp:'أضف المصاريف غير المحسوبة في تكلفة المعدات مثل النقل والوقود والأدوات. لا تحسب نفس المصروف مرتين.'}};
-const $=id=>document.getElementById(id),key='cegprotech_v1';let lang='fr',page='home',draft=null,editId=null,expenseId=null,month='';
+const W={fr:{home:'Accueil',docs:'Devis / Factures',clients:'Clients',stock:'Catalogue',settings:'Paramètres',new:'Nouveau',devis:'Devis',facture:'Facture',client:'Client',phone:'Téléphone',address:'Adresse',date:'Date',desc:'Désignation',qty:'Quantité',price:'Prix de vente unitaire',cost:'Coût unitaire',add:'Ajouter',labor:'Main-d’œuvre facturée',paid:'Montant encaissé',total:'Chiffre d’affaires',remain:'Reste à encaisser',profit:'Marge brute',net:'Bénéfice net estimé',save:'Enregistrer',print:'Imprimer / PDF',cancel:'Annuler',edit:'Modifier',del:'Supprimer',convert:'Convertir en facture',empty:'Aucun élément',name:'Nom',company:'Entreprise',backup:'Exporter sauvegarde',restore:'Importer sauvegarde',history:'Historique',count:'Documents',logo:'Logo',choose:'Choisir',notes:'Notes',monthly:'Bilan mensuel',month:'Mois',material:'Coût du matériel vendu',cash:'Total encaissé',confirm:'Confirmer la suppression ?',replace:'Remplacer toutes les données actuelles ?',saved:'Enregistré',invalid:'Vérifiez les champs obligatoires.',storage:'Données locales au navigateur. Exportez régulièrement une sauvegarde.',no:'Aucune facture',invoice:'Factures',sign:'Signature / Cachet',laborCost:'Autres coûts directs (DA)',editDoc:'Document'},ar:{home:'الرئيسية',docs:'الدوفي والفواتير',clients:'الزبائن',stock:'الكتالوج',settings:'الإعدادات',new:'جديد',devis:'دوفي',facture:'فاتورة',client:'الزبون',phone:'الهاتف',address:'العنوان',date:'التاريخ',desc:'التسمية',qty:'الكمية',price:'سعر البيع للوحدة',cost:'تكلفة الوحدة',add:'إضافة',labor:'اليد العاملة المفوترة',paid:'المبلغ المقبوض',total:'رقم الأعمال',remain:'المتبقي للتحصيل',profit:'الربح الإجمالي',net:'الربح الصافي التقديري',save:'حفظ',print:'طباعة / PDF',cancel:'إلغاء',edit:'تعديل',del:'حذف',convert:'تحويل إلى فاتورة',empty:'لا توجد عناصر',name:'الاسم',company:'المؤسسة',backup:'تصدير نسخة احتياطية',restore:'استرجاع نسخة',history:'الأرشيف',count:'الوثائق',logo:'اللوغو',choose:'اختر',notes:'ملاحظات',monthly:'الحصيلة الشهرية',month:'الشهر',material:'تكلفة المعدات المباعة',cash:'إجمالي المقبوض',confirm:'تأكيد الحذف؟',replace:'استبدال جميع البيانات الحالية؟',saved:'تم الحفظ',invalid:'تحقق من الحقول المطلوبة.',storage:'البيانات محفوظة في المتصفح. صدّر نسخة احتياطية بانتظام.',no:'لا توجد فواتير',invoice:'الفواتير',sign:'الإمضاء / الختم',laborCost:'تكاليف مباشرة أخرى (دج)',editDoc:'الوثيقة'}};
+const $=id=>document.getElementById(id),key='cegprotech_v1';let lang='fr',page='home',draft=null,editId=null,month='';
 const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};month=today().slice(0,7);
 const t=k=>W[lang][k],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),n=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0),money=v=>Number(v||0).toLocaleString('fr-DZ',{maximumFractionDigits:2})+' DA',uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const validLogo=src=>/^data:image\/(png|jpeg|webp);base64,/.test(src||'');
 let db={clients:[],stock:[],docs:[],expenses:[],settings:{name:'CEG ELEC – ProTech Cam',phone:'',address:'',logo:''}};
-try{let x=JSON.parse(localStorage.getItem(key)||'null');if(x)db={...db,...x,settings:{...db.settings,...x.settings}}}catch(e){alert('Impossible de lire les données locales.');}
+try{let x=JSON.parse(localStorage.getItem(key)||'null');if(x)db={...db,...x,expenses:Array.isArray(x.expenses)?x.expenses:[],settings:{...db.settings,...x.settings}}}catch(e){alert('Impossible de lire les données locales.');}
 function persist(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('Stockage indisponible ou plein. Exportez une sauvegarde.');return false}}
 function syncHeaderLogo(){let el=$('hdrLogo');if(!el)return;if(validLogo(db.settings.logo)){el.src=db.settings.logo;el.style.display='block'}else{el.removeAttribute('src');el.style.display='none'}}
 function button(label,fn,cls=''){return `<button class="${cls}" onclick="${fn}">${esc(label)}</button>`}
 function go(p){page=p;render()}
-function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').textContent=lang==='fr'?'العربية':'Français';syncHeaderLogo();$('nav').innerHTML=['home','docs','clients','stock','expenses','settings'].map(p=>button(t(p),`go('${p}')`,page===p?'active':'')).join('');({home:home,docs:docs,clients:clients,stock:stock,expenses:expenses,settings:settings,edit:editor}[page]||home)()}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').textContent=lang==='fr'?'العربية':'Français';syncHeaderLogo();$('nav').innerHTML=['home','docs','clients','stock','settings'].map(p=>button(t(p),`go('${p}')`,page===p?'active':'')).join('');({home:home,docs:docs,clients:clients,stock:stock,settings:settings,edit:editor}[page]||home)()}
 $('lang').onclick=()=>{lang=lang==='fr'?'ar':'fr';render()};
 function sum(d){return (d.lines||[]).reduce((s,l)=>s+n(l.qty)*n(l.price),0)+n(d.labor)}
 function cost(d){return (d.lines||[]).reduce((s,l)=>s+n(l.qty)*n(l.cost),0)+n(d.direct)}
 function margin(d){return sum(d)-cost(d)}
 function stat(label,val,cls=''){return `<div><small>${esc(label)}</small><div class="stat ${cls}">${esc(money(val))}</div></div>`}
 function monthPicker(){return `<label>${t('month')}</label><input type="month" value="${esc(month)}" onchange="if(this.value){month=this.value;render()}">`}
-function report(){let ds=db.docs.filter(d=>d.type==='facture'&&String(d.date).slice(0,7)===month),es=db.expenses.filter(e=>String(e.date).slice(0,7)===month);let revenue=0,materials=0,paid=0,remaining=0;ds.forEach(d=>{let a=sum(d),p=n(d.paid);revenue+=a;materials+=cost(d);paid+=p;remaining+=Math.max(0,a-p)});let expense=es.reduce((s,e)=>s+n(e.amount),0),gross=revenue-materials,net=gross-expense;return {ds,es,revenue,materials,paid,remaining,expense,gross,net}}
-function home(){let r=report();$('main').innerHTML=`<section><h2>${esc(db.settings.name)}</h2>${monthPicker()}</section><section><h2>${t('monthly')}</h2><div class="grid">${stat(t('total'),r.revenue)}${stat(t('material'),r.materials)}${stat(t('profit'),r.gross)}${stat(t('expense'),r.expense)}${stat(t('net'),r.net,r.net<0?'bad':'good')}${stat(t('cash'),r.paid)}${stat(t('remain'),r.remaining)}</div><p class="muted">${lang==='ar'?'الصافي = رقم الأعمال − التكاليف المباشرة − مصاريف الشهر. الدوفي لا يدخل في الحساب.':'Net = chiffre d’affaires − coûts directs − dépenses du mois. Les devis sont exclus.'}</p></section><section><div class="actions">${button(t('devis'),"start('devis')")}${button(t('facture'),"start('facture')")}${button(t('addExpense'),"newExpense()",'secondary')}</div></section><section><h2>${t('history')}</h2>${doclist()}</section>`}
+function report(){let ds=db.docs.filter(d=>d.type==='facture'&&String(d.date).slice(0,7)===month);let revenue=0,materials=0,paid=0,remaining=0;ds.forEach(d=>{let a=sum(d),p=n(d.paid);revenue+=a;materials+=cost(d);paid+=p;remaining+=Math.max(0,a-p)});let gross=revenue-materials;return {ds,revenue,materials,paid,remaining,gross}}
+function home(){let r=report();$('main').innerHTML=`<section><h2>${esc(db.settings.name)}</h2>${monthPicker()}</section><section><h2>${t('monthly')}</h2><div class="grid">${stat(t('total'),r.revenue)}${stat(t('material'),r.materials)}${stat(t('profit'),r.gross,r.gross<0?'bad':'good')}${stat(t('cash'),r.paid)}${stat(t('remain'),r.remaining)}</div><p class="muted">${lang==='ar'?'الربح الإجمالي = رقم الأعمال − التكاليف المباشرة. الدوفي لا يدخل في الحساب.':'Marge brute = chiffre d’affaires − coûts directs. Les devis sont exclus.'}</p></section><section><div class="actions">${button(t('devis'),"start('devis')")}${button(t('facture'),"start('facture')")}</div></section><section><h2>${t('history')}</h2>${doclist()}</section>`}
 function doclist(){return db.docs.length?db.docs.slice().reverse().map(d=>`<div class="item"><div><b>${esc(d.number)}</b><br>${esc(d.client)} · ${esc(d.date)}<br><small>${money(sum(d))}</small></div><div>${button(t('edit'),`openDoc('${d.id}')`,'secondary')} ${button('PDF',`printDoc('${d.id}')`,'secondary')}</div></div>`).join(''):`<p class="muted">${t('empty')}</p>`}
 function docs(){$('main').innerHTML=`<section><h2>${t('docs')}</h2><div class="actions">${button(t('devis'),"start('devis')")}${button(t('facture'),"start('facture')")}</div>${doclist()}</section>`}
 function start(type){editId=null;draft={type,client:'',phone:'',address:'',date:today(),lines:[{desc:'',qty:1,price:0,cost:0}],labor:0,direct:0,paid:0,notes:''};go('edit')}
@@ -110,10 +110,6 @@ function delClient(i){if(confirm(t('confirm'))){db.clients.splice(i,1);persist()
 function stock(){$('main').innerHTML=`<section><h2>${t('stock')}</h2><label>${t('name')}</label><input id="sn"><label>${t('price')}</label><input id="sp" type="number" min="0"><label>${t('cost')}</label><input id="sc" type="number" min="0"><div class="actions">${button(t('add'),'addStock()')}</div></section><section>${db.stock.map((s,i)=>`<div class="item"><div><b>${esc(s.name)}</b><br>${money(s.price)} · ${t('cost')}: ${money(s.cost)}</div>${button(t('del'),`delStock(${i})`,'danger')}</div>`).join('')||t('empty')}</section>`}
 function addStock(){if(!$('sn').value.trim())return;db.stock.push({name:$('sn').value,price:n($('sp').value),cost:n($('sc').value)});persist();stock()}
 function delStock(i){if(confirm(t('confirm'))){db.stock.splice(i,1);persist();stock()}}
-function newExpense(id=null){expenseId=id;let e=db.expenses.find(x=>x.id===id)||{date:today(),label:'',amount:''};page='expenseEdit';$('main').innerHTML=`<section><h2>${t('addExpense')}</h2><label>${t('date')}</label><input id="ed" type="date" value="${esc(e.date)}"><label>${t('label')}</label><input id="el" value="${esc(e.label)}"><label>${t('amount')}</label><input id="ea" type="number" min="0" step="any" value="${esc(e.amount)}"><div class="actions">${button(t('save'),'saveExpense()')}${button(t('cancel'),"go('expenses')",'secondary')}</div></section>`}
-function saveExpense(){let date=$('ed').value,label=$('el').value.trim(),amount=n($('ea').value);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!label||amount<=0){alert(t('invalid'));return}let e={id:expenseId||uid(),date,label,amount};if(expenseId)db.expenses=db.expenses.map(x=>x.id===expenseId?e:x);else db.expenses.push(e);if(persist()){month=date.slice(0,7);go('expenses')}}
-function expenses(){let r=report();$('main').innerHTML=`<section><h2>${t('expenses')}</h2>${monthPicker()}<div class="grid">${stat(t('expense'),r.expense)}${stat(t('net'),r.net,r.net<0?'bad':'good')}</div><p class="muted">${t('expenseHelp')}</p>${button(t('addExpense'),'newExpense()')}</section><section>${r.es.slice().reverse().map(e=>`<div class="item"><div><b>${esc(e.label)}</b><br>${esc(e.date)} · ${money(e.amount)}</div><div>${button(t('edit'),`newExpense('${e.id}')`,'secondary')} ${button(t('del'),`delExpense('${e.id}')`,'danger')}</div></div>`).join('')||t('empty')}</section>`}
-function delExpense(id){if(confirm(t('confirm'))){db.expenses=db.expenses.filter(x=>x.id!==id);persist();expenses()}}
 let logoTemp='';
 function settings(){let s=db.settings;logoTemp=s.logo;$('main').innerHTML=`<section><h2>${t('settings')}</h2><label>${t('company')}</label><input id="bn" value="${esc(s.name)}"><label>${t('phone')}</label><input id="bp" value="${esc(s.phone)}"><label>${t('address')}</label><input id="ba" value="${esc(s.address)}"><label>${t('logo')}</label><input type="file" accept="image/*" onchange="loadLogo(this)"><div class="actions">${button(t('save'),'saveSettings()')}</div></section><section><p class="notice">${t('storage')}</p>${button(t('backup'),'backup()','secondary')}<label>${t('restore')}</label><input type="file" accept=".json,application/json" onchange="restore(this)"></section>`}
 function loadLogo(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),k=Math.min(1,400/im.width,400/im.height);c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);logoTemp=c.toDataURL('image/png')};im.src=r.result};r.readAsDataURL(f)}
