@@ -1,92 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b1a2e"><title>CEG Électrique · ProTech Cam</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--surface-2:#eef4fa;--border:#d6e2ef;
+  --text:#0d1c2e;--muted:#5a708a;--accent:#0088e8;
+  --accent-grad:linear-gradient(135deg,#00a4ff 0%,#0066cc 100%);
+  --navy:#0b1a2e;--good:#087443;--bad:#b42318;--warn-bg:#fff6df;--warn-text:#7a5200;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header{background:linear-gradient(90deg,#060d18 0%,#0e233d 100%);color:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #00a4ff}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1.5px solid #00a4ff;background:#060d18;flex:none}
+h1{font-size:21px;margin:0;color:#ffffff}
+h2{font-size:18px;margin:0 0 12px;color:var(--navy)}
+small,.muted{color:var(--muted);font-size:13px}
+header small{color:#7cd2ff}
+main{max-width:860px;margin:auto;padding:14px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 4px 16px rgba(11,26,46,.06)}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;background:var(--accent-grad);color:white;padding:11px 14px;min-height:44px;cursor:pointer;font-weight:600;box-shadow:0 2px 8px rgba(0,136,232,.2)}
+button.secondary{background:var(--surface-2);color:var(--navy);border:1px solid var(--border);box-shadow:none}
+button.danger{background:#fdecec;color:#a52222;border:1px solid #f3c4c4;box-shadow:none}
+button#lang{background:rgba(255,255,255,.1);color:#ffffff;border:1px solid rgba(124,210,255,.55);box-shadow:none;padding:8px 14px;flex:none}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#ffffff;color:var(--text);min-width:0}
+input[type="checkbox"]{width:auto;min-height:auto;margin:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,164,255,.16)}
+label{display:block;font-size:14px;margin:10px 0 4px;color:#334861}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#334861;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.actions button{flex:1}
+.stat{font-size:20px;font-weight:700;margin-top:4px;overflow-wrap:anywhere;color:var(--navy)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;background:#e6f4ff;color:#0066cc;border:1px solid #b8dffb}
+.badge.ceg{background:#eef2ff;color:#1e3a8a;border-color:#c7d2fe}
+.badge.both{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
+.badge.ok{background:#ecfdf3;color:#087443;border-color:#abefc6}
+.badge.part{background:#fffaeb;color:#b54708;border-color:#fedf89}
+.badge.due{background:#fef3f2;color:#b42318;border-color:#fecdca}
+.line,.item{border-top:1px solid var(--border);padding:12px 0}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.folder{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:#f8fbff;margin-bottom:8px;cursor:pointer}
+.folder.active{border-color:#0088e8;background:#eaf5ff}
+.thumb{width:68px;height:68px;object-fit:cover;border-radius:10px;border:1px solid var(--border);background:#ffffff;flex:none;cursor:pointer}
+.preview{max-width:100%;max-height:300px;border-radius:10px;border:1px solid var(--border);margin-top:10px;display:block;background:#ffffff}
+.nav{display:flex;gap:6px;overflow:auto;padding:10px 12px;background:#ffffff;border-bottom:1px solid var(--border)}
+.nav button{white-space:nowrap;font-size:14px;background:var(--surface-2);color:#2c435d;border:1px solid var(--border);box-shadow:none}
+.nav button.active{background:var(--accent-grad);color:white;border-color:#0088e8}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.notice{background:var(--warn-bg);color:var(--warn-text);border:1px solid #f2dc9b;padding:12px;border-radius:9px;font-size:13px}
+.modal,.lock{position:fixed;inset:0;background:rgba(6,13,24,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
+.modal.open,.lock.open{display:flex}
+.modal img{max-width:100%;max-height:85vh;border-radius:12px;background:#ffffff;padding:8px}
+.modal-close{position:fixed;top:16px;inset-inline-end:16px;background:#ffffff;color:#0b1a2e}
+.lock-box{background:#fff;color:var(--text);padding:22px;border-radius:16px;max-width:360px;width:100%;text-align:center}
+#paper{display:none}
+hr{border:0;border-top:1px solid var(--border)}
+@media print{
+  header,main,.nav,.modal,.lock{display:none!important}
+  #paper{display:block!important;padding:8mm;color:#0b1524;background:white}
+  #paper .p-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  #paper .p-logo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #0b1a2e;background:#060d18;flex:none}
+  #paper h1{color:#071324;margin:0}#paper h2{color:#0066cc}#paper hr{border-top:2px solid #00a4ff}
+  #paper table{width:100%;border-collapse:collapse;margin:12px 0}
+  #paper th{background:#0b1a2e;color:white;border:1px solid #0b1a2e;padding:8px;text-align:start}
+  #paper td{border:1px solid #cbd5e1;padding:7px;text-align:start;color:#0b1524}
+  #paper tr{break-inside:avoid}
+  body{background:white;color:black}
+}
+</style></head><body>
+<header><div class="brand"><img id="hdrLogo" alt="Logo" style="display:none"><div><h1>CEG Électrique</h1><small>ProTech Cam · Gestion</small></div></div><button id="lang">Français</button></header>
+<nav class="nav" id="nav"></nav>
+<main id="main"></main>
+<div id="paper"></div>
+<div class="modal" id="imgModal" onclick="closeImg()"><button class="modal-close" type="button" onclick="closeImg()">✕</button><img id="imgModalSrc" alt="Aperçu"></div>
+<div class="lock" id="pinLock"><div class="lock-box"><h2>PIN</h2><p class="muted" id="pinMsg"></p><input id="pinInp" type="password" inputmode="numeric" maxlength="8" style="text-align:center;font-size:20px;letter-spacing:6px"><div class="actions"><button type="button" onclick="unlockPin()">OK</button></div></div></div>
 <script>
 'use strict';
-/* 1) CEG = تفصيل اليد العاملة + فاتورة داخلية للسلع */
+const OTHER_KEY='__OTHER__';
+const W={
+  fr:{
+    home:'Accueil',docs:'Devis / Factures',clients:'Clients',stock:'Catalogue',purchases:'Bon d’achat',settings:'Paramètres',
+    devis:'Devis',facture:'Facture',client:'Client',other:'Autres',all:'Tous',
+    saveClient:'Enregistrer ce client dans la liste',phone:'Téléphone',address:'Adresse',date:'Date',desc:'Désignation',
+    qty:'Quantité',price:'Prix unitaire',cost:'Coût unitaire',add:'Ajouter',labor:'Main-d’œuvre',
+    paid:'Montant encaissé',total:'Chiffre d’affaires',remain:'Reste à encaisser',profit:'Marge brute',
+    save:'Enregistrer',print:'Imprimer / PDF',cancel:'Annuler',edit:'Modifier',del:'Supprimer',
+    convert:'Convertir en facture',empty:'Aucun élément',name:'Nom',
+    backup:'Exporter la sauvegarde (avec photos)',restore:'Importer JSON',history:'Historique',logo:'Logo',choose:'Choisir',
+    notes:'Notes',monthly:'Bilan mensuel',month:'Mois',material:'Coût matériel / fournitures',cash:'Total encaissé',
+    confirm:'Confirmer la suppression ?',replace:'Remplacer toutes les données actuelles ?',saved:'Enregistré',
+    invalid:'Vérifiez les champs obligatoires.',
+    storage:'La sauvegarde contient les textes et les photos. Exportez-la chaque semaine.',
+    laborCost:'Autres coûts directs (DA)',editDoc:'Document',
+    supplier:'Fournisseur',amount:'Montant',addPurchase:'Scanner / Ajouter Bon d’achat',photo:'Photo du bon',
+    view:'Voir',resetCrop:'Réajuster le cadre',colorEnhance:'Amélioration douce des couleurs',
+    accounts:'Comptes clients (Bon d’achat)',bonsCount:'bons',issuer:'Émetteur',ceg:'CEG Électrique',protech:'ProTech Cam',
+    both:'Commun (les deux)',cegInfo:'Infos CEG Électrique',protechInfo:'Infos ProTech Cam',
+    supplyIncluded:'Je fournis le matériel (facture interne)',
+    quickTemplates:'Modèles rapides',paidStatus:'Payée',partStatus:'Partiel',dueStatus:'Impayée',
+    whatsapp:'Partager WhatsApp',dupWarn:'Attention : un bon similaire existe déjà.',
+    clientBons:'Bons liés au client',clientInvoices:'Factures client',
+    pinTitle:'Verrouillage PIN local',pinSet:'Définir / modifier PIN (laisser vide pour désactiver)',pinWrong:'PIN incorrect',
+    idbStatus:'État IndexedDB',idbOk:'Actif',idbErr:'Indisponible',
+    waDirect:'WhatsApp direct vers le numéro du client'
+  },
+  ar:{
+    home:'الرئيسية',docs:'الدوفي والفواتير',clients:'الزبائن',stock:'الكتالوج',purchases:'Bon d’achat',settings:'الإعدادات',
+    devis:'دوفي',facture:'فاتورة',client:'الزبون',other:'أخرى',all:'الكل',
+    saveClient:'حفظ اسم الزبون في القائمة',phone:'الهاتف',address:'العنوان',date:'التاريخ',desc:'التسمية',
+    qty:'الكمية',price:'سعر الوحدة',cost:'تكلفة الوحدة',add:'إضافة',labor:'اليد العاملة',
+    paid:'المبلغ المقبوض',total:'رقم الأعمال',remain:'المتبقي للتحصيل',profit:'الربح الإجمالي',
+    save:'حفظ',print:'طباعة / PDF',cancel:'إلغاء',edit:'تعديل',del:'حذف',
+    convert:'تحويل إلى فاتورة',empty:'لا توجد عناصر',name:'الاسم',
+    backup:'تصدير نسخة احتياطية (مع الصور)',restore:'استرجاع JSON',history:'الأرشيف',logo:'اللوغو',choose:'اختر',
+    notes:'ملاحظات',monthly:'الحصيلة الشهرية',month:'الشهر',material:'تكلفة السلع / التوريد',cash:'إجمالي المقبوض',
+    confirm:'تأكيد الحذف؟',replace:'استبدال جميع البيانات الحالية؟',saved:'تم الحفظ',
+    invalid:'تحقق من الحقول المطلوبة.',
+    storage:'النسخة الاحتياطية تحفظ النصوص وصور البونات. صدّرها كل أسبوع.',
+    laborCost:'تكاليف مباشرة أخرى (دج)',editDoc:'الوثيقة',
+    supplier:'المورد',amount:'المبلغ',addPurchase:'تصوير / إضافة Bon d’achat',photo:'صورة البون',
+    view:'عرض',resetCrop:'إعادة ضبط الإطار',colorEnhance:'تحسين ناعم للألوان والوضوح',
+    accounts:'حسابات الزبائن (البونات)',bonsCount:'بون',issuer:'الجهة المُصدِرة',ceg:'CEG Électrique',protech:'ProTech Cam',
+    both:'مشترك (الاثنان)',cegInfo:'معلومات CEG Électrique',protechInfo:'معلومات ProTech Cam',
+    supplyIncluded:'أنا وفرت السلع (فاتورة داخلية)',
+    quickTemplates:'قوالب سريعة',paidStatus:'مدفوعة',partStatus:'جزئي',dueStatus:'متبقي',
+    whatsapp:'مشاركة WhatsApp',dupWarn:'تنبيه: يوجد بون مشابه بنفس التاريخ والمبلغ.',
+    clientBons:'بونات الزبون',clientInvoices:'فواتير الزبون',
+    pinTitle:'قفل PIN محلي',pinSet:'تعيين / تغيير PIN (اتركه فارغاً للإلغاء)',pinWrong:'رمز PIN غير صحيح',
+    idbStatus:'حالة IndexedDB',idbOk:'يعمل',idbErr:'غير متاح',
+    waDirect:'واتساب يروح مباشرة لرقم الزبون'
+  }
+};
+const TEMPLATES={
+  ceg:[
+    {desc:'تركيب مأخذ كهربائي (Prise)',qty:1,price:1200,cost:400},
+    {desc:'تركيب قاطعة إنارة (Interrupteur)',qty:1,price:1000,cost:350},
+    {desc:'تركيب لوحة توزيع (Tableau)',qty:1,price:6000,cost:2000}
+  ],
+  protech:[
+    {desc:'كاميرا مراقبة + تثبيت',qty:1,price:6500,cost:4200},
+    {desc:'جهاز DVR / NVR + إعداد',qty:1,price:14000,cost:9800},
+    {desc:'كابل محوري / شبكة (متر)',qty:10,price:150,cost:80}
+  ]
+};
+const $=id=>document.getElementById(id),key='cegprotech_v1';
+let lang='ar',page='home',draft=null,editId=null,saveClientAuto=true,month='';
+let purchaseTemp='',rawPurchaseImg=null,autoCropBox=null,manualCropActive=false,colorEnhance=true;
+let selectedAccount=null,stockFilter='all',purchasesCache=[],idbOk=false,unlocked=false;
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+month=today().slice(0,7);
+const t=k=>W[lang][k]||k,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0),money=v=>Number(v||0).toLocaleString('fr-DZ',{maximumFractionDigits:2})+' DA';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const validImg=src=>/^data:image\/(png|jpeg|webp);base64,/.test(src||'');
+
+let defaultEntities={
+  ceg:{name:'CEG Électrique',phone:'',address:'',logo:'',warranty:'ضمان الأشغال الكهربائية حسب الاتفاق المبرم.'},
+  protech:{name:'ProTech Cam',phone:'',address:'',logo:'',warranty:'ضمان التركيب والبرمجة؛ المعدات حسب ضمان المورد.'}
+};
+let db={clients:[],stock:[],docs:[],expenses:[],settings:{name:'CEG Électrique',phone:'',address:'',logo:'',pin:'',waDirect:false,entities:defaultEntities}};
+try{
+  let x=JSON.parse(localStorage.getItem(key)||'null');
+  if(x){
+    let ents=(x.settings&&x.settings.entities)||{};
+    db={...db,...x,stock:(x.stock||[]).map(s=>({scope:'both',...s})),expenses:Array.isArray(x.expenses)?x.expenses:[],settings:{...db.settings,...x.settings,entities:{ceg:{...defaultEntities.ceg,...(ents.ceg||{})},protech:{...defaultEntities.protech,...(ents.protech||{})}}}};
+  }
+}catch(e){alert('تعذر قراءة البيانات المحلية')}
+
+/* تحويل وثائق CEG القديمة مرة واحدة */
+(()=>{
+  let changed=false;
+  db.docs.forEach(d=>{
+    if(d.issuer==='protech'||Array.isArray(d.supplies))return;
+    d.supplies=d.supplyIncluded?(d.lines||[]).map(l=>({desc:l.desc,qty:l.qty,cost:l.cost})):[];
+    if(d.supplyIncluded&&d.supplyMode!=='shown')d.lines=[];
+    if(n(d.labor)>0){d.lines.push({desc:'Main-d’œuvre',qty:1,price:n(d.labor),cost:0});d.labor=0}
+    changed=true;
+  });
+  if(changed)persist();
+})();
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window))return reject(new Error('no idb'));
+    const req=indexedDB.open('ceg_protech_media_v1',1);
+    req.onupgradeneeded=()=>{const idb=req.result;if(!idb.objectStoreNames.contains('purchases'))idb.createObjectStore('purchases',{keyPath:'id'})};
+    req.onsuccess=()=>{idbOk=true;resolve(req.result)};
+    req.onerror=()=>{idbOk=false;reject(req.error)};
+  });
+}
+async function loadPurchases(){
+  try{
+    const idb=await openDB();
+    purchasesCache=await new Promise((resolve,reject)=>{
+      const tx=idb.transaction('purchases','readonly');
+      const req=tx.objectStore('purchases').getAll();
+      req.onsuccess=()=>resolve((req.result||[]).sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id))));
+      req.onerror=()=>reject(req.error);
+    });
+  }catch(e){idbOk=false;purchasesCache=[]}
+  if(page==='purchases')render();
+  if(page==='clients')clients();
+}
+async function putPurchase(rec){
+  try{
+    const idb=await openDB();
+    await new Promise((resolve,reject)=>{const tx=idb.transaction('purchases','readwrite');tx.objectStore('purchases').put(rec);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});
+    await loadPurchases();
+  }catch(e){alert('ما تسجلش البون: التخزين ممتلئ أو غير متاح');throw e}
+}
+async function removePurchase(id){const idb=await openDB();await new Promise((resolve,reject)=>{const tx=idb.transaction('purchases','readwrite');tx.objectStore('purchases').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});await loadPurchases()}
+
+function persist(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('الذاكرة ممتلئة');return false}}
+function checkPin(){if(!db.settings.pin||unlocked){$('pinLock').classList.remove('open');return}$('pinMsg').textContent=t('pinTitle');$('pinInp').value='';$('pinLock').classList.add('open')}
+function unlockPin(){if($('pinInp').value===db.settings.pin){unlocked=true;$('pinLock').classList.remove('open')}else alert(t('pinWrong'))}
+function syncHeaderLogo(){let el=$('hdrLogo');if(!el)return;let logo=db.settings.entities.protech.logo||db.settings.entities.ceg.logo||db.settings.logo;if(validImg(logo)){el.src=logo;el.style.display='block'}else{el.removeAttribute('src');el.style.display='none'}}
+function openImg(src){if(!validImg(src))return;$('imgModalSrc').src=src;$('imgModal').classList.add('open')}
+function closeImg(){$('imgModal').classList.remove('open');$('imgModalSrc').removeAttribute('src')}
+function button(label,fn,cls=''){return `<button type="button" class="${cls}" onclick="${fn}">${esc(label)}</button>`}
+function go(p){page=p;render()}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('lang').textContent=lang==='fr'?'العربية':'Français';syncHeaderLogo();
+  $('nav').innerHTML=['home','docs','clients','stock','purchases','settings'].map(p=>button(t(p),`go('${p}')`,page===p?'active':'')).join('');
+  ({home:home,docs:docs,clients:clients,stock:stock,purchases:purchasesView,settings:settings,edit:editor}[page]||home)();
+  checkPin();
+}
+$('lang').onclick=()=>{lang=lang==='fr'?'ar':'fr';render()};
+
 const hasLabor=d=>d.issuer==='protech';
 const lineSum=a=>(a||[]).reduce((s,l)=>s+n(l.qty)*n(l.price),0);
 const supCost=d=>(d.supplies||[]).reduce((s,l)=>s+n(l.qty)*n(l.cost),0);
-sum=d=>lineSum(d.lines)+(hasLabor(d)?n(d.labor):0);
-cost=d=>(hasLabor(d)?(d.lines||[]).reduce((s,l)=>s+n(l.qty)*n(l.cost),0):(d.supplyIncluded?supCost(d):0))+n(d.direct);
-
-/* تحويل وثائق CEG القديمة */
-db.docs.forEach(d=>{
-  if(d.issuer==='protech'||d.supplies)return;
-  d.supplies=d.supplyIncluded?(d.lines||[]).map(l=>({desc:l.desc,qty:l.qty,cost:l.cost})):[];
-  if(d.supplyIncluded&&d.supplyMode!=='shown')d.lines=[];
-  if(n(d.labor)>0){d.lines.push({desc:'Main-d’œuvre',qty:1,price:n(d.labor),cost:0});d.labor=0}
-});
-persist();
-
-const oldEditor=editor;
-editor=function(){
-  oldEditor();
-  const d=draft;if(d.issuer==='protech')return;
-  d.supplies=d.supplies||[];
-  const mode=document.querySelector('select[onchange*="supplyMode"]');
-  if(mode){mode.previousElementSibling.remove();mode.remove()}
-  document.querySelector('input[onchange*="supplyIncluded"]').nextElementSibling.textContent='أنا وفرت السلع (فاتورة داخلية)';
-  const secs=document.querySelectorAll('#main section');
-  secs[1].querySelector('h2').textContent='تفصيل اليد العاملة';
-  secs[1].querySelectorAll('.line .grid>div:nth-child(3)').forEach(e=>e.style.display='none');
-  if(!d.supplyIncluded)return;
-  const opts=db.stock.filter(x=>x.scope!=='protech').map(x=>`<option value="${db.stock.indexOf(x)}">${esc(x.name)}</option>`).join('');
-  secs[2].insertAdjacentHTML('beforebegin',`<section><h2>فاتورة داخلية للسلع</h2><small>ما تبانش للزبون</small>
-  <select onchange="addSupply(this.value)"><option value="">${t('choose')}</option>${opts}</select>
-  ${d.supplies.map((l,i)=>`<div class="line"><label>${t('desc')}</label><input value="${esc(l.desc)}" oninput="draft.supplies[${i}].desc=this.value"><div class="grid">${['qty','cost'].map(k=>`<div><label>${t(k)}</label><input type="number" min="0" step="any" value="${esc(l[k])}" oninput="draft.supplies[${i}].${k}=this.value;totals()"></div>`).join('')}</div><div class="actions">${button(t('del'),`draft.supplies.splice(${i},1);editor()`,'danger')}</div></div>`).join('')}
-  <div class="actions">${button(t('add'),'addSupply()','secondary')}${editId?button('طباعة الفاتورة الداخلية',`printInternal('${editId}')`,'secondary'):''}</div></section>`);
-};
-function addSupply(v){
-  const x=v===undefined?null:db.stock[+v];if(v==='')return;
-  draft.supplies.push({desc:x?x.name:'',qty:1,cost:x?x.cost:0});editor();
+function sum(d){return lineSum(d.lines)+(hasLabor(d)?n(d.labor):0)}
+function cost(d){return (hasLabor(d)?(d.lines||[]).reduce((s,l)=>s+n(l.qty)*n(l.cost),0):(d.supplyIncluded?supCost(d):0))+n(d.direct)}
+function margin(d){return sum(d)-cost(d)}
+function payBadge(d){
+  let total=sum(d),paid=n(d.paid);
+  if(paid>=total&&total>0)return `<span class="badge ok">${esc(t('paidStatus'))}</span>`;
+  if(paid>0)return `<span class="badge part">${esc(t('partStatus'))}</span>`;
+  return `<span class="badge due">${esc(t('dueStatus'))}</span>`;
 }
-
-saveDoc=function(){
-  const name=String(draft.client||'').trim();
+function stat(label,val,cls=''){return `<div><small>${esc(label)}</small><div class="stat ${cls}">${esc(money(val))}</div></div>`}
+function monthPicker(){return `<label>${t('month')}</label><input type="month" value="${esc(month)}" onchange="if(this.value){month=this.value;render()}">`}
+function issuerLabel(code){return code==='protech'?t('protech'):t('ceg')}
+function scopeLabel(sc){return sc==='ceg'?t('ceg'):sc==='protech'?t('protech'):t('both')}
+function report(){
+  let ds=db.docs.filter(d=>d.type==='facture'&&String(d.date).slice(0,7)===month);
+  let revenue=0,materials=0,paid=0,remaining=0;
+  ds.forEach(d=>{let a=sum(d),p=n(d.paid);revenue+=a;materials+=cost(d);paid+=p;remaining+=Math.max(0,a-p)});
+  return {revenue,materials,paid,remaining,gross:revenue-materials};
+}
+function home(){
+  let r=report();
+  $('main').innerHTML=`<section><h2>CEG Électrique · ProTech Cam</h2>${monthPicker()}</section>
+  <section><h2>${t('monthly')}</h2><div class="grid">${stat(t('total'),r.revenue)}${stat(t('material'),r.materials)}${stat(t('profit'),r.gross,r.gross<0?'bad':'good')}${stat(t('cash'),r.paid)}${stat(t('remain'),r.remaining)}</div></section>
+  <section><div class="actions">${button(t('devis'),"start('devis')")}${button(t('facture'),"start('facture')")}${button(t('purchases'),"go('purchases')",'secondary')}</div></section>
+  <section><h2>${t('history')}</h2>${doclist()}</section>`;
+}
+function doclist(){
+  return db.docs.length?db.docs.slice().reverse().map(d=>`<div class="item"><div><b>${esc(d.number)}</b> <span class="badge ${d.issuer==='ceg'?'ceg':''}">${esc(issuerLabel(d.issuer||'ceg'))}</span> ${payBadge(d)}<br>${esc(d.client)} · ${esc(d.date)}<br><small>${money(sum(d))}</small></div><div>${button(t('edit'),`openDoc('${d.id}')`,'secondary')} ${button('PDF',`printDoc('${d.id}')`,'secondary')} ${button('WA',`shareWA('${d.id}')`,'secondary')}</div></div>`).join(''):`<p class="muted">${t('empty')}</p>`;
+}
+function docs(){$('main').innerHTML=`<section><h2>${t('docs')}</h2><div class="actions">${button(t('devis'),"start('devis')")}${button(t('facture'),"start('facture')")}</div>${doclist()}</section>`}
+function start(type){editId=null;saveClientAuto=true;draft={type,issuer:'ceg',supplyIncluded:false,supplyMode:'internal',supplies:[],client:'',phone:'',address:'',date:today(),lines:[{desc:'',qty:1,price:0,cost:0}],labor:0,direct:0,paid:0,notes:''};go('edit')}
+function openDoc(id){let d=db.docs.find(x=>x.id===id);if(!d)return;editId=id;saveClientAuto=false;draft={issuer:'ceg',supplyIncluded:false,supplyMode:'internal',supplies:[],...JSON.parse(JSON.stringify(d))};go('edit')}
+function field(label,k,v,type='text'){return `<label>${esc(label)}</label><input type="${type}" ${type==='number'?'min="0" step="any"':''} value="${esc(v)}" oninput="setField('${k}',this.value)">`}
+function setField(k,v){draft[k]=v;totals()}
+function lineField(i,k,v){draft.lines[i][k]=v;totals()}
+function totals(){if(!$('totals'))return;let d=draft;$('totals').innerHTML=`<hr><div class="grid">${stat(t('total'),sum(d))}${stat(t('profit'),margin(d))}${stat(t('remain'),Math.max(0,sum(d)-n(d.paid)))}</div>`}
+function editor(){
+  let d=draft,isCeg=d.issuer==='ceg';
+  d.supplies=d.supplies||[];
+  let tpls=TEMPLATES[isCeg?'ceg':'protech']||[];
+  let stockOpts=db.stock.filter(s=>!s.scope||s.scope==='both'||s.scope===d.issuer);
+  let supOpts=db.stock.filter(x=>x.scope!=='protech');
+  $('main').innerHTML=`<section><h2>${t('editDoc')} · ${t(d.type)}</h2>
+  <label>${t('issuer')}</label>
+  <select onchange="draft.issuer=this.value;editor()">
+    <option value="ceg" ${isCeg?'selected':''}>CEG Électrique</option>
+    <option value="protech" ${!isCeg?'selected':''}>ProTech Cam</option>
+  </select>
+  ${isCeg?`<label class="check"><input type="checkbox" ${d.supplyIncluded?'checked':''} onchange="draft.supplyIncluded=this.checked;editor()"><span>${esc(t('supplyIncluded'))}</span></label>`:''}
+  ${field(t('date'),'date',d.date,'date')}
+  <label>${t('client')}</label><select onchange="pickClient(this.value)"><option value="">${t('choose')}</option>${db.clients.map((c,i)=>`<option value="${i}" ${c.name===d.client?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+  ${field(t('client'),'client',d.client)}
+  <label class="check"><input type="checkbox" ${saveClientAuto?'checked':''} onchange="saveClientAuto=this.checked"><span>${esc(t('saveClient'))}</span></label>
+  ${field(t('phone'),'phone',d.phone,'tel')}${field(t('address'),'address',d.address)}</section>
+  <section><h2>${isCeg?'تفصيل اليد العاملة':t('stock')}</h2>
+  <small>${t('quickTemplates')}:</small>
+  <div class="actions">${tpls.map((tp,idx)=>`<button type="button" class="secondary" onclick="applyTpl(${idx})">+ ${esc(tp.desc)}</button>`).join('')}</div>
+  <select onchange="pickStock(this.value)"><option value="">${t('choose')}</option>${stockOpts.map(s=>`<option value="${esc(s.name)}">${esc(s.name)} · ${money(s.price)} (${scopeLabel(s.scope||'both')})</option>`).join('')}</select>
+  ${d.lines.map((l,i)=>`<div class="line"><label>${t('desc')}</label><input value="${esc(l.desc)}" oninput="lineField(${i},'desc',this.value)"><div class="grid"><div><label>${t('qty')}</label><input type="number" min="0" step="any" value="${esc(l.qty)}" oninput="lineField(${i},'qty',this.value)"></div><div><label>${t('price')}</label><input type="number" min="0" step="any" value="${esc(l.price)}" oninput="lineField(${i},'price',this.value)"></div>${isCeg?'':`<div><label>${t('cost')}</label><input type="number" min="0" step="any" value="${esc(l.cost)}" oninput="lineField(${i},'cost',this.value)"></div>`}</div><div class="actions">${button(t('del'),`removeLine(${i})`,'danger')}</div></div>`).join('')}
+  ${button(t('add'),'addLine()','secondary')}</section>
+  ${(isCeg&&d.supplyIncluded)?`<section><h2>فاتورة داخلية للسلع</h2><small class="muted">ما تبانش للزبون</small>
+  <select onchange="addSupply(this.value)"><option value="">${t('choose')}</option>${supOpts.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} · ${money(x.cost)}</option>`).join('')}</select>
+  ${d.supplies.map((l,i)=>`<div class="line"><label>${t('desc')}</label><input value="${esc(l.desc)}" oninput="draft.supplies[${i}].desc=this.value"><div class="grid"><div><label>${t('qty')}</label><input type="number" min="0" step="any" value="${esc(l.qty)}" oninput="draft.supplies[${i}].qty=this.value;totals()"></div><div><label>${t('cost')}</label><input type="number" min="0" step="any" value="${esc(l.cost)}" oninput="draft.supplies[${i}].cost=this.value;totals()"></div></div><div class="actions">${button(t('del'),`draft.supplies.splice(${i},1);editor()`,'danger')}</div></div>`).join('')}
+  <div class="actions">${button(t('add'),'addSupply()','secondary')}${editId?button('طباعة الفاتورة الداخلية',`printInternal('${editId}')`,'secondary'):''}</div></section>`:''}
+  <section>${isCeg?'':field(t('labor'),'labor',d.labor,'number')}${field(t('laborCost'),'direct',d.direct,'number')}${field(t('paid'),'paid',d.paid,'number')}${field(t('notes'),'notes',d.notes)}
+  <div id="totals"></div>
+  <div class="actions">${button(t('save'),'saveDoc()')}${button(t('cancel'),"go('docs')",'secondary')}</div>
+  ${editId?`<div class="actions">${button(t('print'),`printDoc('${editId}')`,'secondary')}${button(t('whatsapp'),`shareWA('${editId}')`,'secondary')}${d.type==='devis'?button(t('convert'),`convert('${editId}')`,'secondary'):''}${button(t('del'),`deleteDoc('${editId}')`,'danger')}</div>`:''}</section>`;
+  totals();
+}
+function addSupply(name){if(name==='')return;let x=name?db.stock.find(s=>s.name===name):null;draft.supplies.push({desc:x?x.name:'',qty:1,cost:x?x.cost:0});editor()}
+function applyTpl(idx){let isCeg=draft.issuer==='ceg',tp=(TEMPLATES[isCeg?'ceg':'protech']||[])[idx];if(!tp)return;draft.lines.push({...tp});editor()}
+function pickClient(v){if(v==='')return;let c=db.clients[+v];if(!c)return;Object.assign(draft,{client:c.name,phone:c.phone,address:c.address});editor()}
+function pickStock(name){if(!name)return;let s=db.stock.find(x=>x.name===name);if(!s)return;draft.lines.push({desc:s.name,qty:1,price:s.price,cost:s.cost});editor()}
+function addLine(){draft.lines.push({desc:'',qty:1,price:0,cost:0});editor()}
+function removeLine(i){draft.lines.splice(i,1);editor()}
+function saveDoc(){
+  let clientName=String(draft.client||'').trim();
   if(!hasLabor(draft)){draft.labor=0;draft.supplyMode='internal';draft.supplies=(draft.supplies||[]).filter(l=>String(l.desc).trim())}
-  if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(draft.date)||!draft.lines.length||draft.lines.some(l=>!String(l.desc).trim())||n(draft.paid)>sum(draft)){alert(t('invalid'));return}
-  draft.client=name;
-  if(saveClientAuto&&!db.clients.some(c=>c.name.trim().toLowerCase()===name.toLowerCase()))db.clients.push({name,phone:String(draft.phone||'').trim(),address:String(draft.address||'').trim()});
-  const d=JSON.parse(JSON.stringify(draft));
+  if(!clientName||!/^\d{4}-\d{2}-\d{2}$/.test(String(draft.date))||!draft.lines.length||draft.lines.some(l=>!String(l.desc).trim())||n(draft.paid)>sum(draft)){alert(t('invalid'));return}
+  draft.client=clientName;
+  if(saveClientAuto&&!db.clients.some(c=>c.name.trim().toLowerCase()===clientName.toLowerCase())){db.clients.push({name:clientName,phone:String(draft.phone||'').trim(),address:String(draft.address||'').trim()})}
+  let d=JSON.parse(JSON.stringify(draft));
   if(!editId){
-    d.id=uid();const pre=(d.type==='devis'?'DEV':'FAC')+'-'+d.date.slice(0,4)+'-';
-    const last=db.docs.reduce((m,x)=>String(x.number).startsWith(pre)?Math.max(m,+x.number.slice(pre.length)||0):m,0);
+    d.id=uid();let pre=(d.type==='devis'?'DEV':'FAC')+'-'+d.date.slice(0,4)+'-';
+    let last=db.docs.reduce((m,x)=>String(x.number).startsWith(pre)?Math.max(m,+x.number.slice(pre.length)||0):m,0);
     d.number=pre+String(last+1).padStart(3,'0');db.docs.push(d);
   }else{
-    const old=db.docs.find(x=>x.id===editId);if(!old)return;
-    d.id=editId;d.number=old.number;db.docs=db.docs.map(x=>x.id===editId?d:x);
+    let old=db.docs.find(x=>x.id===editId);if(!old)return;d.id=editId;d.number=old.number;
+    db.docs=db.docs.map(x=>x.id===editId?d:x);
   }
-  if(!persist())return;
-  editId=d.id;draft=d;editor();alert(t('saved'));
-};
-
-function paper(d,title,cols,rows,foot){
-  const e=db.settings.entities.ceg;
-  $('paper').dir='ltr';
-  $('paper').innerHTML=`<div class="p-head">${validImg(e.logo)?`<img class="p-logo" src="${esc(e.logo)}" alt="Logo">`:''}<div><h1>${esc(e.name)}</h1><p>${esc(e.phone)} · ${esc(e.address)}</p></div></div><hr>
-  <h2>${title} ${esc(d.number)}</h2><p>Date : ${esc(d.date)}<br>Client : ${esc(d.client)}<br>Tél : ${esc(d.phone)}<br>Adresse : ${esc(d.address)}</p>
-  <table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td dir="auto">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${foot}`;
-  window.print();
+  if(!persist())return;editId=d.id;draft=d;editor();alert(t('saved'));
 }
-const oldPrint=printDoc;
-printDoc=function(id){
-  const d=db.docs.find(x=>x.id===id);if(!d)return;
-  if(d.issuer==='protech'){
-    const real=window.print;window.print=()=>{};
-    try{oldPrint(id)}finally{window.print=real}
-    $('paper').dir='ltr';window.print();return;
-  }
-  paper(d,(d.type==='devis'?'DEVIS':'FACTURE')+' DE MAIN-D’ŒUVRE',['Détail des travaux','Qté','Tarif','Montant'],
-    d.lines.map(l=>[l.desc,n(l.qty),money(l.price),money(n(l.qty)*n(l.price))]),
-    `<h2>Total main-d’œuvre : ${money(sum(d))}</h2><p>Avance : ${money(d.paid)}<br>Reste : ${money(Math.max(0,sum(d)-n(d.paid)))}</p><p dir="auto">${esc(d.notes)}</p><p><small>${esc(db.settings.entities.ceg.warranty||'')}</small></p><p>Signature / Cachet :</p>`);
-};
-function printInternal(id){
-  const d=db.docs.find(x=>x.id===id);if(!d)return;
-  paper(d,'DOCUMENT INTERNE · FOURNITURES',['Fourniture','Qté','Coût unitaire','Montant'],
-    (d.supplies||[]).map(l=>[l.desc,n(l.qty),money(l.cost),money(n(l.qty)*n(l.cost))]),
-    `<h2>Total fournitures : ${money(supCost(d))}</h2>`);
+function deleteDoc(id){if(confirm(t('confirm'))){db.docs=db.docs.filter(x=>x.id!==id);persist();go('docs')}}
+function convert(id){let d=db.docs.find(x=>x.id===id);if(!d)return;editId=null;saveClientAuto=false;draft={...JSON.parse(JSON.stringify(d)),type:'facture',date:today()};delete draft.id;delete draft.number;page='edit';render()}
+function shareWA(id){
+  let d=db.docs.find(x=>x.id===id);if(!d)return;
+  let num=String(db.settings.waDirect?d.phone||'':'').replace(/\D/g,'').replace(/^00/,'');
+  if(/^0\d{9}$/.test(num))num='213'+num.slice(1);
+  let msg=`${issuerLabel(d.issuer||'ceg')} - ${d.number}\n${t('client')}: ${d.client}\n${t('date')}: ${d.date}\n${t('total')}: ${money(sum(d))}\n${t('remain')}: ${money(Math.max(0,sum(d)-n(d.paid)))}`;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener');
 }
 
-/* 2) صورة البون: بلا مسح الخلفية (كان يقدر يمسح الورقة)، و JPEG أخف بزاف */
-renderPurchasePhoto=function(){
+function clients(){
+  $('main').innerHTML=`<section><h2>${t('clients')}</h2><label>${t('name')}</label><input id="cn"><label>${t('phone')}</label><input id="cp" type="tel"><label>${t('address')}</label><input id="ca"><div class="actions">${button(t('add'),'addClient()')}</div></section><section>${db.clients.map((c,i)=>{
+    let inv=db.docs.filter(d=>d.type==='facture'&&d.client.toLowerCase()===c.name.toLowerCase()).reduce((s,d)=>s+sum(d),0);
+    let bons=purchasesCache.filter(p=>(p.client||'').toLowerCase()===c.name.toLowerCase()).reduce((s,p)=>s+n(p.amount),0);
+    return `<div class="item"><div><b>${esc(c.name)}</b><br>${esc(c.phone)} · ${esc(c.address)}<br><small>${t('clientInvoices')}: ${money(inv)} · ${t('clientBons')}: ${money(bons)}</small></div>${button(t('del'),`delClient(${i})`,'danger')}</div>`;
+  }).join('')||t('empty')}</section>`}
+function addClient(){if(!$('cn').value.trim())return;db.clients.push({name:$('cn').value.trim(),phone:$('cp').value.trim(),address:$('ca').value.trim()});persist();clients()}
+function delClient(i){if(confirm(t('confirm'))){db.clients.splice(i,1);persist();clients()}}
+
+function stock(){
+  let list=db.stock.filter(s=>stockFilter==='all'||(s.scope||'both')===stockFilter);
+  $('main').innerHTML=`<section><h2>${t('stock')}</h2>
+  <label>${t('issuer')}</label><select id="ss"><option value="both">${t('both')}</option><option value="ceg">${t('ceg')}</option><option value="protech">${t('protech')}</option></select>
+  <label>${t('name')}</label><input id="sn"><label>${t('price')}</label><input id="sp" type="number" min="0"><label>${t('cost')}</label><input id="sc" type="number" min="0">
+  <div class="actions">${button(t('add'),'addStock()')}</div></section>
+  <section><div class="actions">${['all','ceg','protech','both'].map(f=>button(f==='all'?t('all'):scopeLabel(f),`stockFilter='${f}';stock()`,stockFilter===f?'':'secondary')).join('')}</div>
+  ${list.map(s=>{let idx=db.stock.indexOf(s);return `<div class="item"><div><b>${esc(s.name)}</b> <span class="badge ${s.scope==='ceg'?'ceg':(s.scope==='both'?'both':'')}">${esc(scopeLabel(s.scope||'both'))}</span><br>${money(s.price)} · ${t('cost')}: ${money(s.cost)}</div>${button(t('del'),`delStock(${idx})`,'danger')}</div>`}).join('')||t('empty')}</section>`;
+}
+function addStock(){if(!$('sn').value.trim())return;db.stock.push({scope:$('ss').value||'both',name:$('sn').value.trim(),price:n($('sp').value),cost:n($('sc').value)});persist();stock()}
+function delStock(i){if(i<0||!confirm(t('confirm')))return;db.stock.splice(i,1);persist();stock()}
+
+function detectAutoCrop(ctx,w,h){
+  let data=ctx.getImageData(0,0,w,h).data;
+  const lum=(x,y)=>{let i=(y*w+x)*4;return 0.299*data[i]+0.587*data[i+1]+0.114*data[i+2]};
+  let border=[];
+  for(let x=0;x<w;x+=Math.max(1,Math.floor(w/40))){border.push(lum(x,2),lum(x,h-3))}
+  for(let y=0;y<h;y+=Math.max(1,Math.floor(h/40))){border.push(lum(2,y),lum(w-3,y))}
+  let bg=border.reduce((a,b)=>a+b,0)/(border.length||1);
+  let top=0,bottom=h-1,left=0,right=w-1,thr=24;
+  while(top<h*0.25){let hit=0,cnt=0;for(let x=0;x<w;x+=6){cnt++;if(Math.abs(lum(x,top)-bg)>thr)hit++}if(hit/cnt>0.25)break;top++}
+  while(bottom>h*0.75){let hit=0,cnt=0;for(let x=0;x<w;x+=6){cnt++;if(Math.abs(lum(x,bottom)-bg)>thr)hit++}if(hit/cnt>0.25)break;bottom--}
+  while(left<w*0.25){let hit=0,cnt=0;for(let y=0;y<h;y+=6){cnt++;if(Math.abs(lum(left,y)-bg)>thr)hit++}if(hit/cnt>0.25)break;left++}
+  while(right>w*0.75){let hit=0,cnt=0;for(let y=0;y<h;y+=6){cnt++;if(Math.abs(lum(right,y)-bg)>thr)hit++}if(hit/cnt>0.25)break;right--}
+  if(right-left<w*0.4||bottom-top<h*0.4)return {x:0,y:0,w,h};
+  return {x:left,y:top,w:right-left,h:bottom-top};
+}
+function renderPurchasePhoto(){
   const im=rawPurchaseImg;if(!im)return;
   if(!autoCropBox){
     const k0=Math.min(1,900/im.width,900/im.height),c=document.createElement('canvas');
@@ -101,22 +388,77 @@ renderPurchasePhoto=function(){
   o.drawImage(im,b.x,b.y,b.w,b.h,0,0,out.width,out.height);
   purchaseTemp=out.toDataURL('image/jpeg',0.85);
   const p=$('pPreview');if(p){p.src=purchaseTemp;p.style.display='block'}
-};
+}
+function loadPurchasePhoto(el){let f=el.files&&el.files[0];if(!f)return;autoCropBox=null;manualCropActive=false;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{rawPurchaseImg=im;renderPurchasePhoto()};im.src=r.result};r.readAsDataURL(f)}
+function resetCropFrame(){if(!rawPurchaseImg)return;manualCropActive=!manualCropActive;if(!manualCropActive)autoCropBox=null;renderPurchasePhoto()}
+function pickPurchaseClient(v){if(v==='')return;let c=db.clients[+v];if(!c)return;$('pc').value=c.name;let last=purchasesCache.find(p=>(p.client||'').toLowerCase()===c.name.toLowerCase());if(last&&!$('ps').value)$('ps').value=last.supplier||''}
+async function savePurchase(){
+  let date=$('pd').value,client=$('pc').value.trim(),supplier=$('ps').value.trim(),amount=n($('pa').value),notes=$('pn').value.trim(),issuer=$('pi').value,addToClients=$('pSaveClient')&&$('pSaveClient').checked;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!validImg(purchaseTemp)){alert(t('invalid'));return}
+  if(purchasesCache.some(p=>p.date===date&&n(p.amount)===amount&&(p.client||'').trim().toLowerCase()===client.toLowerCase()))alert(t('dupWarn'));
+  if(client&&addToClients&&!db.clients.some(c=>c.name.trim().toLowerCase()===client.toLowerCase())){db.clients.push({name:client,phone:'',address:''});persist()}
+  await putPurchase({id:uid(),date,client,supplier,amount,notes,issuer,photo:purchaseTemp});
+  purchaseTemp='';rawPurchaseImg=null;autoCropBox=null;manualCropActive=false;alert(t('saved'));render();
+}
+async function delPurchase(id){if(confirm(t('confirm')))await removePurchase(id)}
+function selectAccount(acc){selectedAccount=acc;purchasesView()}
+function purchasesView(){
+  let groups={};groups[OTHER_KEY]={name:t('other'),items:[],total:0};
+  purchasesCache.forEach(p=>{let k=(p.client&&p.client.trim())?p.client.trim():OTHER_KEY;if(!groups[k])groups[k]={name:k,items:[],total:0};groups[k].items.push(p);groups[k].total+=n(p.amount)});
+  let keys=Object.keys(groups).filter(k=>k===OTHER_KEY||groups[k].items.length>0);
+  if(selectedAccount&&selectedAccount!==OTHER_KEY&&!groups[selectedAccount])selectedAccount=null;
+  let visibleList=selectedAccount?(groups[selectedAccount]?groups[selectedAccount].items:[]):purchasesCache;
+  $('main').innerHTML=`<section><h2>${t('addPurchase')}</h2>
+  <label>${t('date')}</label><input id="pd" type="date" value="${today()}">
+  <label>${t('issuer')}</label><select id="pi"><option value="ceg">CEG Électrique</option><option value="protech">ProTech Cam</option></select>
+  <label>${t('client')} (${t('other')} إذا تُرك فارغاً)</label>
+  <select onchange="pickPurchaseClient(this.value)"><option value="">${t('choose')}</option>${db.clients.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('')}</select>
+  <input id="pc" placeholder="${esc(t('client'))}">
+  <label class="check"><input id="pSaveClient" type="checkbox" checked><span>${esc(t('saveClient'))}</span></label>
+  <label>${t('supplier')}</label><input id="ps"><label>${t('amount')}</label><input id="pa" type="number" min="0" step="any"><label>${t('notes')}</label><input id="pn">
+  <label>${t('photo')}</label><input type="file" accept="image/*" capture="environment" onchange="loadPurchasePhoto(this)">
+  <label class="check"><input type="checkbox" ${colorEnhance?'checked':''} onchange="colorEnhance=this.checked;renderPurchasePhoto()"><span>${esc(t('colorEnhance'))}</span></label>
+  <img id="pPreview" class="preview" alt="Aperçu" style="${validImg(purchaseTemp)?'display:block':'display:none'}" src="${validImg(purchaseTemp)?esc(purchaseTemp):''}">
+  <div class="actions">${button(t('resetCrop'),'resetCropFrame()','secondary')}${button(t('save'),'savePurchase()')}</div></section>
+  <section><h2>${t('accounts')}</h2>
+  <div class="folder ${!selectedAccount?'active':''}" onclick="selectAccount(null)"><b>${t('all')}</b><span>${purchasesCache.length} ${t('bonsCount')} · ${money(purchasesCache.reduce((s,x)=>s+n(x.amount),0))}</span></div>
+  ${keys.map(k=>`<div class="folder ${selectedAccount===k?'active':''}" onclick="selectAccount('${esc(k.replace(/'/g,"\\'"))}')"><b>${esc(groups[k].name)}</b><span>${groups[k].items.length} ${t('bonsCount')} · ${money(groups[k].total)}</span></div>`).join('')}</section>
+  <section><h2>${selectedAccount?esc(groups[selectedAccount].name):t('purchases')}</h2>
+  ${visibleList.length?visibleList.map(p=>{
+    let inv=p.client?db.docs.filter(d=>d.type==='facture'&&d.client.toLowerCase()===p.client.toLowerCase()).reduce((s,d)=>s+sum(d),0):0;
+    return `<div class="item"><div style="display:flex;align-items:center;gap:10px;min-width:0">${validImg(p.photo)?`<img class="thumb" src="${esc(p.photo)}" alt="Bon" onclick="openImg('${esc(p.photo)}')">`:''}<div><b>${esc(p.supplier||t('supplier'))}</b> <span class="badge">${esc((p.client&&p.client.trim())?p.client.trim():t('other'))}</span><br>${esc(p.date)} · ${money(p.amount)}${p.client?` · <small>${t('clientInvoices')}: ${money(inv)}</small>`:''}<br><small>${esc(p.notes)}</small></div></div><div>${button(t('view'),`openImg('${esc(p.photo)}')`,'secondary')} ${button(t('del'),`delPurchase('${p.id}')`,'danger')}</div></div>`;
+  }).join(''):`<p class="muted">${t('empty')}</p>`}</section>`;
+}
 
-/* 3) أخطاء التخزين + تحديث صفحة الزبائن بعد تحميل البونات */
-const oldPut=putPurchase;
-putPurchase=async r=>{try{await oldPut(r)}catch(e){alert('ما تسجلش البون: التخزين ممتلئ أو غير متاح');throw e}};
-const oldLoad=loadPurchases;
-loadPurchases=async()=>{await oldLoad();if(page==='clients')clients()};
-
-/* 4) نسخة احتياطية فيها الصور، وبلا PIN */
-backup=async function(){
-  await oldLoad();
+let cegLogoTemp='',proLogoTemp='';
+function settings(){
+  let e=db.settings.entities;cegLogoTemp=e.ceg.logo||'';proLogoTemp=e.protech.logo||'';
+  $('main').innerHTML=`<section><h2>${t('cegInfo')}</h2>
+  <label>${t('name')}</label><input id="cegN" value="${esc(e.ceg.name)}"><label>${t('phone')}</label><input id="cegP" value="${esc(e.ceg.phone)}"><label>${t('address')}</label><input id="cegA" value="${esc(e.ceg.address)}"><label>${t('notes')}</label><input id="cegW" value="${esc(e.ceg.warranty||'')}"><label>${t('logo')}</label><input type="file" accept="image/*" onchange="loadEntityLogo(this,'ceg')"></section>
+  <section><h2>${t('protechInfo')}</h2>
+  <label>${t('name')}</label><input id="proN" value="${esc(e.protech.name)}"><label>${t('phone')}</label><input id="proP" value="${esc(e.protech.phone)}"><label>${t('address')}</label><input id="proA" value="${esc(e.protech.address)}"><label>${t('notes')}</label><input id="proW" value="${esc(e.protech.warranty||'')}"><label>${t('logo')}</label><input type="file" accept="image/*" onchange="loadEntityLogo(this,'protech')">
+  <label>${t('pinSet')}</label><input id="pinCfg" type="password" inputmode="numeric" value="${esc(db.settings.pin||'')}">
+  <div class="actions">${button(t('save'),'saveSettings()')}</div></section>
+  <section><p class="notice">${t('storage')}</p><p class="muted">${t('idbStatus')}: <b>${idbOk?t('idbOk'):t('idbErr')}</b> · ${purchasesCache.length} ${t('bonsCount')}</p>
+  <label class="check"><input type="checkbox" ${db.settings.waDirect?'checked':''} onchange="db.settings.waDirect=this.checked;persist()"><span>${esc(t('waDirect'))}</span></label>
+  ${button(t('backup'),'backup()','secondary')}<label>${t('restore')}</label><input type="file" accept=".json,application/json" onchange="restore(this)"></section>`;
+}
+function loadEntityLogo(el,who){let f=el.files&&el.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),k=Math.min(1,400/im.width,400/im.height);c.width=Math.max(1,im.width*k);c.height=Math.max(1,im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let url=c.toDataURL('image/png');if(who==='ceg')cegLogoTemp=url;else proLogoTemp=url};im.src=r.result};r.readAsDataURL(f)}
+function saveSettings(){
+  db.settings.entities={
+    ceg:{name:$('cegN').value.trim()||'CEG Électrique',phone:$('cegP').value.trim(),address:$('cegA').value.trim(),warranty:$('cegW').value.trim(),logo:cegLogoTemp},
+    protech:{name:$('proN').value.trim()||'ProTech Cam',phone:$('proP').value.trim(),address:$('proA').value.trim(),warranty:$('proW').value.trim(),logo:proLogoTemp}
+  };
+  db.settings.pin=$('pinCfg').value.trim();
+  if(persist()){syncHeaderLogo();alert(t('saved'))}
+}
+async function backup(){
+  await loadPurchases();
   const data={...db,settings:{...db.settings,pin:''},purchases:purchasesCache};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
   a.download='CEG-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-restore=function(el){
+}
+function restore(el){
   const f=el.files&&el.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=async()=>{
@@ -127,32 +469,45 @@ restore=function(el){
       const {purchases=[],...rest}=x,ents=x.settings.entities||{},old=db;
       db={...rest,expenses:x.expenses||[],stock:x.stock.map(s=>({scope:'both',...s})),settings:{...x.settings,pin:old.settings.pin,entities:{ceg:{...defaultEntities.ceg,...ents.ceg},protech:{...defaultEntities.protech,...ents.protech}}}};
       if(!persist()){db=old;return}
-      /* البونات تتزاد للموجودة، ما تتمسحش */
-      for(const p of purchases)if(safe(p.id)&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.photo))await putPurchase(p);
+      for(const p of purchases){
+        const clean=String(p.photo||'').replace(/\s+/g,'');
+        if(safe(p.id)&&validImg(clean))await putPurchase({...p,photo:clean});
+      }
       alert(t('saved'));go('home');
     }catch(e){alert(t('invalid'))}
   };
   r.readAsText(f);
-};
-
-/* 5) واتساب يروح مباشرة لرقم الزبون */
-shareWA=function(id){
+}
+function paper(d,title,cols,rows,foot,ent){
+  $('paper').dir='ltr';
+  $('paper').innerHTML=`<div class="p-head">${validImg(ent.logo)?`<img class="p-logo" src="${esc(ent.logo)}" alt="Logo">`:''}<div><h1>${esc(ent.name)}</h1><p>${esc(ent.phone)} · ${esc(ent.address)}</p></div></div><hr>
+  <h2>${title} ${esc(d.number)}</h2><p>Date : ${esc(d.date)}<br>Client : ${esc(d.client)}<br>Tél : ${esc(d.phone)}<br>Adresse : ${esc(d.address)}</p>
+  <table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td dir="auto">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>${foot}`;
+  window.print();
+}
+function printDoc(id){
   const d=db.docs.find(x=>x.id===id);if(!d)return;
-  let num=String(db.settings.waDirect?d.phone||'':'').replace(/\D/g,'').replace(/^00/,'');
-  if(/^0\d{9}$/.test(num))num='213'+num.slice(1);
-  const msg=`${issuerLabel(d.issuer||'ceg')} - ${d.number}\n${t('client')}: ${d.client}\n${t('date')}: ${d.date}\n${t('total')}: ${money(sum(d))}\n${t('remain')}: ${money(Math.max(0,sum(d)-n(d.paid)))}`;
-  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener');
-};
-
+  const issuer=d.issuer==='protech'?'protech':'ceg';
+  const ent=db.settings.entities[issuer]||db.settings;
+  if(issuer==='protech'){
+    const rows=(d.lines||[]).map(l=>[l.desc,n(l.qty),money(l.price),money(n(l.qty)*n(l.price))]);
+    rows.push(['Main-d’œuvre',1,money(d.labor),money(d.labor)]);
+    paper(d,d.type==='devis'?'DEVIS':'FACTURE',['Désignation','Qté','Prix unitaire','Montant'],rows,
+      `<h2>Total : ${money(sum(d))}</h2><p>Avance : ${money(d.paid)}<br>Reste : ${money(Math.max(0,sum(d)-n(d.paid)))}</p><p dir="auto">${esc(d.notes)}</p><p><small>${esc(ent.warranty||'')}</small></p><p>Signature / Cachet :</p>`,ent);
+    return;
+  }
+  paper(d,(d.type==='devis'?'DEVIS':'FACTURE')+' DE MAIN-D’ŒUVRE',['Détail des travaux','Qté','Tarif','Montant'],
+    (d.lines||[]).map(l=>[l.desc,n(l.qty),money(l.price),money(n(l.qty)*n(l.price))]),
+    `<h2>Total main-d’œuvre : ${money(sum(d))}</h2><p>Avance : ${money(d.paid)}<br>Reste : ${money(Math.max(0,sum(d)-n(d.paid)))}</p><p dir="auto">${esc(d.notes)}</p><p><small>${esc(ent.warranty||'')}</small></p><p>Signature / Cachet :</p>`,ent);
+}
+function printInternal(id){
+  const d=db.docs.find(x=>x.id===id);if(!d)return;
+  const ent=db.settings.entities.ceg||db.settings;
+  paper(d,'DOCUMENT INTERNE · FOURNITURES',['Fourniture','Qté','Coût unitaire','Montant'],
+    (d.supplies||[]).map(l=>[l.desc,n(l.qty),money(l.cost),money(n(l.qty)*n(l.cost))]),
+    `<h2>Total fournitures : ${money(supCost(d))}</h2>`,ent);
+}
 $('pinInp').onkeydown=e=>{if(e.key==='Enter')unlockPin()};
-W.ar.backup='تصدير نسخة احتياطية (مع الصور)';W.fr.backup='Exporter la sauvegarde (avec photos)';
-W.ar.storage='النسخة الاحتياطية تحفظ النصوص وصور البونات. صدّرها كل أسبوع.';
-W.fr.storage='La sauvegarde contient les textes et les photos. Exportez-la chaque semaine.';
-/* 6) واتساب المباشر: خيار في الإعدادات */
-const oldSettings=settings;
-settings=function(){
-  oldSettings();
-  document.querySelector('#main section:last-child').insertAdjacentHTML('beforeend',`<label class="check"><input type="checkbox" ${db.settings.waDirect?'checked':''} onchange="db.settings.waDirect=this.checked;persist()"><span>واتساب يروح مباشرة لرقم الزبون</span></label>`);
-};
 render();
-</script>
+loadPurchases();
+</script></body></html>
